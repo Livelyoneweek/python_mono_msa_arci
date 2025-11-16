@@ -23,7 +23,7 @@ dependencies = [
 [tool.uv.workspace]
 members = [
     "common/proto/project-proto",
-    "common/util/project-common",
+    "common/util/project-util",
     "apps/api/project-api",
     "apps/llm_ai/project-llm-ai",
     "apps/scheduler/project-scheduler",

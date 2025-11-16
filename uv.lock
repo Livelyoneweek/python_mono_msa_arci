@@ -6,11 +6,11 @@ requires-python = ">=3.13"
 members = [
     "45-python-msa-arci-base",
     "project-api",
-    "project-common",
     "project-domain",
     "project-llm-ai",
     "project-proto",
     "project-scheduler",
+    "project-util",
 ]
 
 [[package]]
@@ -317,11 +317,6 @@ version = "0.1.0"
 source = { editable = "apps/api/project-api" }
 
 [[package]]
-name = "project-common"
-version = "0.1.0"
-source = { editable = "common/util/project-common" }
-
-[[package]]
 name = "project-domain"
 version = "0.1.0"
 source = { editable = "common/domain/project-domain" }
@@ -340,6 +335,11 @@ source = { editable = "common/proto/project-proto" }
 name = "project-scheduler"
 version = "0.1.0"
 source = { editable = "apps/scheduler/project-scheduler" }
+
+[[package]]
+name = "project-util"
+version = "0.1.0"
+source = { editable = "common/util/project-util" }
 
 [[package]]
 name = "protobuf"

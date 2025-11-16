@@ -7,7 +7,7 @@ from sqlalchemy.engine import Connection
 from alembic import context
 
 # 🔥 공통 설정 + Base import
-from project_common.settings import settings
+from project_util.settings import settings
 from project_domain.infra.db.base import Base  # 경로는 너 프로젝트에 맞게 수정
 
 # Alembic Config 객체 (alembic.ini 읽는 애)
