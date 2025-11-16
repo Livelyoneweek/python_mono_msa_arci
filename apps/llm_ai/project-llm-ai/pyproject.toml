@@ -7,7 +7,12 @@ authors = [
     { name = "Livelyoneweek", email = "choi@naver.com" }
 ]
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "grpcio>=1.76.0",
+    "project-proto",
+    "project-domain",
+    "project-util",
+]
 
 [project.scripts]
 project-llm-ai = "project_llm_ai.server:server"

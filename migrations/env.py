@@ -6,7 +6,7 @@ from sqlalchemy import create_engine, pool
 from sqlalchemy.engine import Connection
 from alembic import context
 
-# 🔥 공통 설정 + Base import
+# 공통 설정 + Base import
 from project_util.settings import settings
 from project_domain.infra.db.base import Base  # 경로는 너 프로젝트에 맞게 수정
 
@@ -17,9 +17,24 @@ config = context.config
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
+
+# ============================================================
+# models_sqlalchemy 폴더 전체 자동 import
+import importlib
+import pkgutil
+
+
+MODELS_PACKAGE = "project_domain.infra.db.models_sqlalchemy"
+package = importlib.import_module(MODELS_PACKAGE)
+
+for _, module_name, _ in pkgutil.iter_modules(package.__path__):
+    importlib.import_module(f"{MODELS_PACKAGE}.{module_name}")
+
+
 # autogenerate용 메타데이터
 target_metadata = Base.metadata
 
+# ============================================================
 
 def get_url() -> str:
     """

@@ -9,12 +9,15 @@ authors = [
 requires-python = ">=3.13"
 
 dependencies = [
+    "fastapi>=0.121.2",
+    "uvicorn[standard]>=0.38.0",
+    "python-json-logger>=2.0.7",
     "project-domain",
     "project-util",
 ]
 
 [project.scripts]
-project-api = "project_api:main"
+project-api = "project_api.main:main"
 
 [build-system]
 requires = ["uv_build>=0.9.3,<0.10.0"]

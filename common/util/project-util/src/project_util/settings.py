@@ -1,19 +1,18 @@
-# common/util/project-common/src/project_common/settings.py
 from __future__ import annotations
 
 import os
 from pathlib import Path
 
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
 from pydantic import Field
 
 
 # -------------------------------------------------------
 # BASE_DIR: 프로젝트 루트 경로 (repo 최상단)
 # __file__ → settings.py 파일 위치
-# parents[4] 은 현재 경로 기준 4단계 위로 올라간 디렉토리를 의미
+# parents[5] 은 현재 경로 기준 5단계 위로 올라간 디렉토리를 의미
 # -------------------------------------------------------
-BASE_DIR = Path(__file__).resolve().parents[4]
+BASE_DIR = Path(__file__).resolve().parents[5]
 
 
 # export APP_ENV=local 또는 export APP_ENV=dev 이런 식으로 시작 환경 설정 가능
@@ -49,10 +48,11 @@ class Settings(BaseSettings):
     app_env: str = Field("local", alias="APP_ENV")
     database_url: str = Field(..., alias="DATABASE_URL")
 
-    class Config:
-        # BaseSettings가 사용할 .env 파일 경로 지정
-        env_file = _get_env_file()
-        env_file_encoding = "utf-8"
+    model_config = SettingsConfigDict(
+        env_file=_get_env_file(),
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
 
 
 settings = Settings()

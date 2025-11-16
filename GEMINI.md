@@ -18,7 +18,7 @@ This project is a Python-based monorepo implementing a microservices architectur
 
   - `project-domain`: Contains the core domain models, business logic, and database infrastructure (entities, repositories).
   - `project-proto`: Defines the Protocol Buffers (gRPC) contracts for inter-service communication.
-  - `project-common`: Provides common utilities and settings shared across all services.
+  - `project-util`: Provides common utilities and settings shared across all services.
 
 - **Containerization & Orchestration:**
 

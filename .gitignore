@@ -50,7 +50,6 @@ logs/
 # Alembic
 # ----------------------------------------
 migrations/versions/*.pyc
-migrations/versions/*~  
 # (versions/*.py 는 커밋해야 함 → DB 마이그레이션)
 
 # ----------------------------------------
