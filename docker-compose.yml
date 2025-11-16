@@ -1,0 +1,55 @@
+version: "3.9"
+
+services:
+  # ---------------------------------------------
+  # FastAPI REST API
+  # ---------------------------------------------
+  api:
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+    container_name: msa-api
+    environment:
+      APP_ENV: local
+      DATABASE_URL: postgresql+psycopg[binary]://root:root1234!@host.docker.internal:55432/study_1
+    ports:
+      - "8000:8000"
+    networks:
+      - msa-net
+
+  # ---------------------------------------------
+  # LLM gRPC Server
+  # ---------------------------------------------
+  llm_ai:
+    build:
+      context: .
+      dockerfile: docker/llm_ai.Dockerfile
+    container_name: msa-llm-ai
+    environment:
+      APP_ENV: local
+      DATABASE_URL: postgresql+psycopg[binary]://root:root1234!@host.docker.internal:55432/study_1
+    ports:
+      - "50051:50051"
+    networks:
+      - msa-net
+
+  # ---------------------------------------------
+  # Scheduler Worker
+  # ---------------------------------------------
+  scheduler:
+    build:
+      context: .
+      dockerfile: docker/scheduler.Dockerfile
+    container_name: msa-scheduler
+    environment:
+      APP_ENV: local
+      DATABASE_URL: postgresql+psycopg[binary]://root:root1234!@host.docker.internal:55432/study_1
+    networks:
+      - msa-net
+    depends_on:
+      - api
+      - llm_ai
+
+networks:
+  msa-net:
+    driver: bridge
