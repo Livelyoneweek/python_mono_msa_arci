@@ -1,35 +1,90 @@
+# ----------------------------------------
 # Python virtual environment
+# ----------------------------------------
 .venv/
 env/
 venv/
 
-# Byte-compiled / optimized / compiled files
+# uv lock cache (없으면 패키징 느려짐)
+.uv/
+
+# ----------------------------------------
+# Python cache / bytecode
+# ----------------------------------------
 __pycache__/
 *.pyc
-*.pyd
 *.pyo
+*.pyd
+*.py.class
 
-# Editor/IDE specific files
-.vscode/
-.idea/
-
-# Operating System files
+# ----------------------------------------
+# OS specific
+# ----------------------------------------
 .DS_Store
 Thumbs.db
 
-# Environment variables and configuration files
-.env
-*.ini
-*.conf
+# ----------------------------------------
+# Editor / IDE
+# ----------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
 
-# Logs and temporary files
+# ----------------------------------------
+# Environment files
+# ----------------------------------------
+.env
+.env.*
+*.env
+
+# ----------------------------------------
+# Logging / Temp
+# ----------------------------------------
 *.log
 tmp/
 temp/
+logs/
 
+# ----------------------------------------
+# Alembic
+# ----------------------------------------
+migrations/versions/*.pyc
+migrations/versions/*~  
+# (versions/*.py 는 커밋해야 함 → DB 마이그레이션)
+
+# ----------------------------------------
+# Proto build artifacts
+# ----------------------------------------
+*.pb2.py
+*_pb2.py
+*_pb2_grpc.py
+gen/
+common/proto/**/gen/
+
+# ----------------------------------------
+# Node / Frontend (혹시 사용될 가능성)
+# ----------------------------------------
+node_modules/
+
+# ----------------------------------------
 # Build artifacts
-dist/
+# ----------------------------------------
 build/
+dist/
+*.egg-info/
+.eggs/
 
-# Other common exclusions
-celerybeat-schedule.*
+# ----------------------------------------
+# Docker
+# ----------------------------------------
+docker-data/
+docker-compose.override.yml
+
+# ----------------------------------------
+# pytest / coverage
+# ----------------------------------------
+.coverage
+htmlcov/
+.cache/
+.pytest_cache/
