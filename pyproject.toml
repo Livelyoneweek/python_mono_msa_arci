@@ -1,0 +1,34 @@
+[project]
+name = "45-python-msa-arci-base"
+version = "0.1.0"
+description = "Add your description here"
+authors = [
+    { name = "Livelyoneweek", email = "choi@naver.com" }
+]
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "alembic>=1.17.2",
+    "apscheduler>=3.11.1",
+    "fastapi>=0.121.2",
+    "grpcio>=1.76.0",
+    "grpcio-tools>=1.76.0",
+    "psycopg[binary]>=3.2.12",
+    "pydantic>=2.12.4",
+    "pydantic-settings>=2.12.0",
+    "sqlalchemy>=2.0.44",
+    "uvicorn>=0.38.0",
+]
+
+[tool.uv.workspace]
+members = [
+    "common/proto/project-proto",
+    "common/util/project-common",
+    "apps/api/project-api",
+    "apps/llm_ai/project-llm-ai",
+    "apps/scheduler/project-scheduler",
+    "common/domain/project-domain",
+]
+
+[tool.uv.tasks]
+gen-proto = "python scripts/gen_proto.py" # uv run gen-proto

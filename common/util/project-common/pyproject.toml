@@ -1,0 +1,17 @@
+[project]
+name = "project-common"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Livelyoneweek", email = "choi@naver.com" }
+]
+requires-python = ">=3.13"
+dependencies = []
+
+[project.scripts]
+project-common = "project_common:main"
+
+[build-system]
+requires = ["uv_build>=0.9.3,<0.10.0"]
+build-backend = "uv_build"
